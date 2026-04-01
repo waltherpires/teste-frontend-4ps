@@ -126,6 +126,14 @@ export function aggregateMetrics(companyIds: string[]): MetricDTO[] {
     return dashboardMetricsByCompany["company-1"];
   }
 
+  if (companyIds.length === 1) {
+    return (
+      dashboardMetricsByCompany[companyIds[0]] ||
+      buildMetricsForCompany(companyIds[0])
+    );
+  }
+
+  // Agregação de múltiplas empresas: apenas title e value (mainValue)
   const companiesMetrics = companyIds.map((companyId) => {
     return (
       dashboardMetricsByCompany[companyId] ||
@@ -143,19 +151,6 @@ export function aggregateMetrics(companyIds: string[]): MetricDTO[] {
       .filter((x): x is MetricDTO => Boolean(x));
 
     const totalValue = items.reduce((acc, item) => acc + item.value, 0);
-    const totalTrend = items.reduce((acc, item) => acc + (item.trend ?? 0), 0);
-    const averageComparison =
-      items.length > 0
-        ? items.reduce((acc, item) => acc + (item.comparison ?? 0), 0) /
-          items.length
-        : undefined;
-    const averageGoalProgress =
-      items.length > 0
-        ? Math.round(
-            items.reduce((acc, item) => acc + (item.goalProgress ?? 0), 0) /
-              items.length
-          )
-        : undefined;
 
     const first = items[0];
 
@@ -163,12 +158,12 @@ export function aggregateMetrics(companyIds: string[]): MetricDTO[] {
       title,
       value: totalValue,
       valueUnit: first.valueUnit,
-      comparison:
-        averageComparison !== undefined ? Number(averageComparison.toFixed(1)) : undefined,
-      comparisonUnit: first.comparisonUnit,
-      trend: items.some((item) => item.trend !== undefined) ? totalTrend : undefined,
-      trendUnit: first.trendUnit,
-      goalProgress: averageGoalProgress,
+      // Outros campos são undefined para agregação
+      comparison: undefined,
+      comparisonUnit: undefined,
+      trend: undefined,
+      trendUnit: undefined,
+      goalProgress: undefined,
     };
   });
 }

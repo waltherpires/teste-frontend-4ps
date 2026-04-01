@@ -29,7 +29,6 @@ export default async function HeaderFinancial({
       </div>
       <div className="flex flex-row gap-2 items-center">
         <CompanySwitcher size="lg" />
-        <CompanyAggregatorSelector />
         <HeaderMenu
           userInitial={
             data?.claims?.user_metadata

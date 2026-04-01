@@ -48,10 +48,7 @@ export default async function FinancialDashboardPage({
         description="Visão geral do desempenho financeiro"
       />
       <div className="flex flex-col w-full mt-4">
-        <SelectedCompaniesInfo
-          activeCompanyId={activeCompanyId}
-          additionalCompanyIds={extraCompanyIds}
-        />
+        <SelectedCompaniesInfo />
 
         <MetricCards metrics={metrics} />
 

@@ -17,9 +17,12 @@ export interface MainValueResumeCardProps {
 }
 
 export function Content({ children }: CardProps) {
-         return <CardContent className="flex flex-col justify-end gap-1.5 h-full w-full">{children}</CardContent>;
+  return (
+    <CardContent className="flex flex-col justify-end gap-1.5 h-full w-full">
+      {children}
+    </CardContent>
+  );
 }
-
 
 function MainValue({ value }: MainValueResumeCardProps) {
   return (
@@ -40,34 +43,41 @@ function Title({ title, icon: Icon }: TitleResumeCardProps) {
       <CardTitle className="text-sm text-gray-500 font-normal">
         {title}
       </CardTitle>
-      {Icon && <Icon className="w-8 h-8 rounded-sm px-2 text-primary bg-gray-200" />}
+      {Icon && (
+        <Icon className="w-8 h-8 rounded-sm px-2 text-primary bg-gray-200" />
+      )}
     </div>
   );
 }
 
 export interface TrendingValueResumeCardProps {
-  value: string;
+  value?: string;
 }
 
 function TrendingValue({ value }: TrendingValueResumeCardProps) {
+  if (value === "empty" || value === "" || value === undefined) return;
+
   return (
     <div className="text-sm/tight">
       {" "}
-      tendência de <span className="text-purple-700 font-semibold">{value}</span> até o final
+      tendência de{" "}
+      <span className="text-purple-700 font-semibold">{value}</span> até o final
       do mês
     </div>
   );
 }
 
 export interface MonthComparisonResumeCardProps {
-  comparison: number; 
-  type?: "percentage" | "pp" | "currency";
+  comparison: number;
+  type?: "percentage" | "pp" | "currency" | "empty";
 }
 
 function MonthComparison({
   comparison,
   type = "percentage",
 }: MonthComparisonResumeCardProps) {
+  if (type === "empty") return;
+
   let indicatorcolor = "text-emerald-600";
   if (comparison < 0) {
     indicatorcolor = "text-red-500";
@@ -91,7 +101,10 @@ function MonthComparison({
           <IoIosTrendingDown className="inline w-4 h-4 mr-2" />
         )}
         {comparisonText}
-        <span className="text-black font-normal text-sm/tight"> vs. mês anterior</span>
+        <span className="text-black font-normal text-sm/tight">
+          {" "}
+          vs. mês anterior
+        </span>
       </p>
     </div>
   );
@@ -102,6 +115,9 @@ export interface GoalValueResumeCardProps {
 }
 
 function GoalValue({ goalProgress }: GoalValueResumeCardProps) {
+  if (goalProgress === undefined || goalProgress === null || goalProgress === 0)
+    return;
+
   let indicatorColor = "bg-green-600";
   if (goalProgress < 80) {
     indicatorColor = "bg-yellow-500";
